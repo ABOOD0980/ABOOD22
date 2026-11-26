@@ -1,0 +1,229 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-obsidian: #0d0d0d;
+  --text-primary: #ffffff;
+  --text-grey-1: #adadad;
+  --text-grey-2: #7d7d7d;
+  --text-grey-3: #717171;
+  --amber-accent: #f0a24c;
+  --social-amber: #e0a165;
+  --wordmark-amber: #5a3418;
+  --pill-bg: #1d1510;
+}
+
+@layer base {
+  html {
+    background-color: #0d0d0d;
+    color: #ffffff;
+    font-family: "Google Sans Flex", "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  [dir="rtl"] body {
+    font-family: "IBM Plex Sans Arabic", "Google Sans Flex", system-ui, -apple-system, sans-serif;
+  }
+
+  .font-mono-code {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+/* Shipcraft CSS Entrance Sequence */
+@keyframes pillFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes headlineRise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes contentSettle {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes editorTiltIn {
+  from {
+    opacity: 0;
+    transform: perspective(1200px) rotateY(-12deg) rotateX(6deg) scale(0.94) translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1200px) rotateY(0deg) rotateX(0deg) scale(1) translateY(0);
+  }
+}
+
+@keyframes footerColumnIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.anim-pill {
+  animation: pillFadeIn 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-line-1 {
+  animation: headlineRise 600ms cubic-bezier(0.16, 1, 0.3, 1) 110ms both;
+}
+
+.anim-line-2 {
+  animation: headlineRise 600ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both;
+}
+
+.anim-copy {
+  animation: contentSettle 600ms cubic-bezier(0.16, 1, 0.3, 1) 290ms both;
+}
+
+.anim-cta {
+  animation: contentSettle 600ms cubic-bezier(0.16, 1, 0.3, 1) 360ms both;
+}
+
+.anim-editor {
+  animation: editorTiltIn 780ms cubic-bezier(0.16, 1, 0.3, 1) 340ms both;
+}
+
+.anim-footer {
+  animation: footerColumnIn 640ms cubic-bezier(0.16, 1, 0.3, 1) 480ms both;
+}
+
+@keyframes amberGlassGlow {
+  0% {
+    opacity: 0.78;
+    transform: scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+/* Glossy amber-glass CTA button */
+.shipcraft-cta-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(250, 209, 153, 0.16) 0%, transparent 60%),
+    linear-gradient(180deg, #7a5832 0%, #4d3720 48%, #2c241d 100%);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 0 rgba(240, 162, 76, 0.45),
+    0 0 0 1px rgba(240, 162, 76, 0.45),
+    0 12px 34px -6px rgba(240, 162, 76, 0.32),
+    0 4px 16px rgba(0, 0, 0, 0.65);
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    background 280ms ease,
+    filter 220ms ease;
+}
+
+.shipcraft-cta-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(
+    130% 115% at 50% 15%,
+    rgba(255, 232, 196, 0.44) 0%,
+    rgba(240, 162, 76, 0.34) 42%,
+    rgba(122, 88, 50, 0.08) 76%,
+    transparent 100%
+  );
+  opacity: 0;
+  transform: scale(0.92);
+  transition:
+    opacity 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.shipcraft-cta-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  background:
+    radial-gradient(120% 100% at 50% 0%, rgba(255, 224, 178, 0.32) 0%, rgba(240, 162, 76, 0.14) 55%, transparent 80%),
+    linear-gradient(180deg, #8b6539 0%, #594025 48%, #342920 100%);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.65),
+    inset 0 -1px 0 0 rgba(240, 162, 76, 0.72),
+    0 0 0 1px rgba(240, 162, 76, 0.78),
+    0 18px 46px -4px rgba(240, 162, 76, 0.5),
+    0 0 26px rgba(240, 162, 76, 0.28);
+}
+
+.shipcraft-cta-btn:hover::before {
+  opacity: 1;
+  transform: scale(1);
+  animation: amberGlassGlow 2.2s ease-in-out infinite alternate;
+}
+
+.shipcraft-cta-btn:active {
+  transform: translateY(0px) scale(0.99);
+}
+
+/* Warm metal newsletter submit key */
+.shipcraft-metal-key {
+  background: linear-gradient(180deg, #f3c48a 0%, #d28a40 55%, #8f5623 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(62, 34, 10, 0.7),
+    0 2px 10px rgba(240, 162, 76, 0.25);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), filter 160ms ease;
+}
+
+.shipcraft-metal-key:hover {
+  filter: brightness(1.08);
+  transform: scale(1.03);
+}
+
+.shipcraft-metal-key:active {
+  transform: scale(0.97);
+}
+
+/* Artboard proportional variable (--u = container width / 787) */
+.shipcraft-artboard {
+  --u: clamp(0.85px, calc(min(100vw, 1280px) / 787), 1.62px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-pill,
+  .anim-line-1,
+  .anim-line-2,
+  .anim-copy,
+  .anim-cta,
+  .anim-editor,
+  .anim-footer,
+  .shipcraft-cta-btn:hover::before {
+    animation: none !important;
+  }
+}

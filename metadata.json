@@ -1,0 +1,6 @@
+{
+  "name": "Shipcraft",
+  "description": "Shipcraft closing CTA and footer with bilingual EN/AR support, programming showcase, and developer attribution for Abdalrhmin Altamaky.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
